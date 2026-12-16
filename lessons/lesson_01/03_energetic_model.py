@@ -2,21 +2,17 @@ import numpy as np
 
 def show ( matrix ):
     print(f"Size: {matrix.ndim} , Num of observation: {matrix.shape[0]}, Num of features: {matrix.shape[1]}, Data type: {matrix.dtype}")
-    for m in matrix :
-        if m[2] < 5 :
-            print( f"Below <5 Celcius: {m}" )
+    mask = matrix [ : , 2 ] < 5
+    print ( f"Buildings with <5 degrees:\n{matrix [ mask ]}" )
 
 def predict ( X , m , b ) :
-    prediction = np . dot ( X , m ) + b
-    return prediction
+    return np . dot ( X , m ) + b
 
 def mse ( y_true , y_pred ) :
-    mse = np . mean ( ( y_true - y_pred ) ** 2 )
-    return mse
+    return np . mean ( ( y_true - y_pred ) ** 2 )
 
 def vector_mse ( y_true , y_pred ) :
-    vector = np . abs ( y_true - y_pred )
-    return vector
+    return  np . abs ( y_true - y_pred )
 
 # Kolumny: powierzchnia [m2], osoby, temperatura [C]
 X = np.array([
@@ -56,9 +52,7 @@ X_new = np.array([[70, 2, 3], [110, 4, 12]], dtype=float)
 
 vector_error = vector_mse ( y_true , prediction_a )
 
-for i in range (vector_error.shape[0]) :
-    if vector_error[i] >= np.max ( vector_error ) :
-        print ( f"Building data: {X[i]}")
+print ( f"Building data: { X [ np . argmax ( vector_error ) ] }")
 
 print ( f"Error vector: { vector_error }. Max value { np.max ( vector_error ) } " )
 
